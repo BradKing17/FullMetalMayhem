@@ -90,9 +90,7 @@ public partial class Networking : Node
 
 		var newPlayer = GD.Load<PackedScene>("res://Scenes/Player/Player.tscn").Instantiate();
 		newPlayer.Name = "" + id;
-		GetTree().CurrentScene.AddChild(newPlayer, true);
-		
-		
+		GetTree().CurrentScene.AddChild(newPlayer, true);	
 	}
 
 	private void RemovePlayer(int id)

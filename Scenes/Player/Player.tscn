@@ -3,8 +3,7 @@
 [ext_resource type="Script" uid="uid://eu0hwhk2eofi" path="res://Scripts/Characters/Player.cs" id="1_ft8w5"]
 [ext_resource type="PackedScene" uid="uid://stfkne6u5o2j" path="res://assets/kenney_mini-dungeon/Models/FBX format/character-human.fbx" id="2_ft8w5"]
 [ext_resource type="PackedScene" uid="uid://cwg1vojksequ0" path="res://Scenes/Environment/test_ball.tscn" id="2_h54ih"]
-[ext_resource type="PackedScene" uid="uid://fswfdrtyhbhj" path="res://Scenes/Player/Weapons/WeaponBase.tscn" id="4_jmcll"]
-[ext_resource type="PackedScene" uid="uid://bupdqaqa6rjdb" path="res://Scenes/Player/Weapons/rocket.tscn" id="5_jmcll"]
+[ext_resource type="PackedScene" uid="uid://d3orw4e0bcw7j" path="res://Scenes/Player/Parts/Weapons/ChainGun.tscn" id="6_4wape"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ft8w5"]
 
@@ -12,21 +11,65 @@
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
-properties/1/path = NodePath("character-human:rotation")
+properties/1/path = NodePath("character-human2:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
+properties/2/path = NodePath("AnimationTree:parameters/Locomotion/blend_position")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath(".:immobilized")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath(".:visible")
+properties/4/spawn = true
+properties/4/replication_mode = 1
 
-[node name="Player" type="CharacterBody3D" unique_id=985326247 node_paths=PackedStringArray("playerCamera", "playerMesh", "namePlate", "sessionIdLabel", "menu", "leaveGameButton", "primaryWeapon") groups=["Players"]]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jmcll"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4wape"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t26db"]
+animation = &"sprint"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_fk5o5"]
+min_space = 0.0
+value_label = "Speed"
+blend_point_0/node = SubResource("AnimationNodeAnimation_jmcll")
+blend_point_0/pos = 0.0
+blend_point_0/name = &"idle"
+blend_point_1/node = SubResource("AnimationNodeAnimation_4wape")
+blend_point_1/pos = 0.4
+blend_point_1/name = &"walk"
+blend_point_2/node = SubResource("AnimationNodeAnimation_t26db")
+blend_point_2/pos = 1.0
+blend_point_2/name = &"sprint"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jmcll"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_s1t60"]
+states/Locomotion/node = SubResource("AnimationNodeBlendSpace1D_fk5o5")
+states/Locomotion/position = Vector2(410, 210)
+states/Start/position = Vector2(156, 113)
+transitions = ["Start", "Locomotion", SubResource("AnimationNodeStateMachineTransition_jmcll")]
+
+[node name="Player" type="CharacterBody3D" unique_id=985326247 node_paths=PackedStringArray("playerCamera", "playerMesh", "namePlate", "sessionIdLabel", "menu", "leaveGameButton", "primaryWeapon", "animTree") groups=["Players"]]
 script = ExtResource("1_ft8w5")
 playerCamera = NodePath("Camera3D")
-playerMesh = NodePath("character-human")
+playerMesh = NodePath("character-human2")
+speed = 10.0
+camAlignedMovement = true
 namePlate = NodePath("Label3D")
 sessionIdLabel = NodePath("Menu/Control/PanelContainer/MarginContainer/VBoxContainer/Label")
 menu = NodePath("Menu/Control")
 leaveGameButton = NodePath("Menu/Control/PanelContainer/MarginContainer/VBoxContainer/Button")
 projectile = ExtResource("2_h54ih")
-primaryWeapon = NodePath("character-human/WeaponBase")
+primaryWeapon = NodePath("character-human2/PrimaryWeaponMount/ChainGun")
 force = 10.0
+health = 10.0
+animTree = NodePath("AnimationTree")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=124160750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.053466797)
@@ -36,24 +79,20 @@ shape = SubResource("CapsuleShape3D_ft8w5")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6032245, 0)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=357828917]
-transform = Transform3D(1, 0, 0, 0, 0.75307494, 0.6579347, 0, -0.6579347, 0.75307494, 0, 9.461145, 10.787609)
+transform = Transform3D(0.7071068, -0.4648345, 0.5328498, 0, 0.7535634, 0.6573753, -0.7071068, -0.4648345, 0.5328498, 7.036114, 9.461145, 7.189949)
 fov = 90.0
-size = 8.915
-
-[node name="character-human" parent="." unique_id=913287422 instance=ExtResource("2_ft8w5")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
-
-[node name="WeaponBase" parent="character-human" unique_id=1230198518 instance=ExtResource("4_jmcll")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.5536792, 0.3695984)
-projectile = ExtResource("5_jmcll")
+size = 25.0
+near = 0.001
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=836591353]
 replication_config = SubResource("SceneReplicationConfig_ft8w5")
 
 [node name="Label3D" type="Label3D" parent="." unique_id=985687882]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3560615, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4206486, 0)
 billboard = 2
 fixed_size = true
+font_size = 12
+outline_size = 3
 
 [node name="Menu" type="CanvasLayer" parent="." unique_id=793562204]
 
@@ -87,3 +126,30 @@ layout_mode = 2
 layout_mode = 2
 text = "Leave Game
 "
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=2030631118]
+root_node = NodePath("../character-human2")
+tree_root = SubResource("AnimationNodeStateMachine_s1t60")
+anim_player = NodePath("../character-human2/AnimationPlayer")
+parameters/Locomotion/blend_position = 0.0
+
+[node name="character-human2" parent="." unique_id=873969272 instance=ExtResource("2_ft8w5")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="Skeleton3D" parent="character-human2/character-human" parent_id_path=PackedInt32Array(873969272, 16226574) index="0" unique_id=296347535]
+bones/3/rotation = Quaternion(-0.011814016, 0, 0, 0.9999302)
+bones/4/rotation = Quaternion(0, 0, -0.3662715, 0.93050814)
+bones/5/rotation = Quaternion(0, 0, 0.3662715, 0.93050814)
+bones/6/rotation = Quaternion(0, 0.011814016, 0, 0.9999302)
+
+[node name="PrimaryWeaponMount" type="Node3D" parent="character-human2" unique_id=9438829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41331482, 0.08082372)
+
+[node name="ChainGun" parent="character-human2/PrimaryWeaponMount" unique_id=1230198518 instance=ExtResource("6_4wape")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+fireRate = 0.05
+
+[node name="SecondaryWeaponMount" type="Node3D" parent="character-human2" unique_id=863809317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.568, 0)
+
+[editable path="character-human2"]

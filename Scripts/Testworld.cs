@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class Testworld : Node3D
+public partial class TestWorld : Node3D
 {
 	[Export]public Node3D spawnContainer;
 	[Export] public Godot.Collections.Array<PackedScene> enemies;
@@ -19,7 +19,7 @@ public partial class Testworld : Node3D
 		Global.enemyScenes = enemies;
 		Global.spawnContainer = spawnContainer;
 
-		spawnTimer.Timeout += () => global.SpawnEnemy();
+		//spawnTimer.Timeout += () => global.SpawnEnemy();
 	}
 
 

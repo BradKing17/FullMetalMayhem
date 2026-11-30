@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bddfv0648kgke"]
+
+[ext_resource type="PackedScene" uid="uid://fswfdrtyhbhj" path="res://Scenes/Player/Parts/Weapons/WeaponBase.tscn" id="1_h45i1"]
+
+[node name="Cannon" unique_id=1230198518 instance=ExtResource("1_h45i1")]

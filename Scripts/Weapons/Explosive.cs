@@ -6,6 +6,8 @@ public partial class Explosive : RigidBody3D
 	[Export] private float explosiveRadius = 100.0f; 
 	[Export] private Area3D detonateArea;
 
+	[Export] private Area3D damageRadius;
+
 	[Export] private float damage = 10.0f;
 
 	[Export] private PackedScene explosionEffect;
@@ -19,6 +21,7 @@ public partial class Explosive : RigidBody3D
 	{
 		global = GetNode<Global>("/root/Global");
 		detonateArea.BodyEntered += Detonate;
+		damageRadius.BodyEntered += AOEDamage;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -27,27 +30,47 @@ public partial class Explosive : RigidBody3D
 	}
 
 	
-	public void Detonate(Node3D body)
+	public async void Detonate(Node3D body)
 	{
-	if (!Multiplayer.IsServer())
-        return;
+		if (!Multiplayer.IsServer())
+			return;
+			
 
-    if (body.IsInGroup("Enemies"))
-    {
-        if (body is EnemyBase enemy)
-        {
-            enemy.TakeDamage(damage);
-        }
-    }
+		if (body.IsInGroup("Enemies"))
+		{
+			if (body is EnemyBase enemy)
+			{
+				enemy.TakeDamage(damage);
+			}
+		}
+		
+		
 
-    Vector3 explosionPosition = GlobalPosition;
+		Vector3 explosionPosition = GlobalPosition;
 
-    global.Rpc(
-        nameof(global.SpawnExplosionEffect),
-        explosionPosition,
-        explosionEffect.ResourcePath
-    );
+		global.Rpc(
+			nameof(global.SpawnExplosionEffect),
+			explosionPosition,
+			explosionEffect.ResourcePath
+		);
 
-    QueueFree();
-}
+		damageRadius.Monitoring = true;
+		await ToSignal(GetTree().CreateTimer(0.05f), SceneTreeTimer.SignalName.Timeout);
+
+		QueueFree();
+	}
+
+	public void AOEDamage(Node3D body)
+	{
+		if (!Multiplayer.IsServer())
+			return;
+
+		if (body.IsInGroup("Enemies") && body is EnemyBase enemy)
+		{
+			enemy.TakeDamage(damage/2);
+
+			enemy.ApplyKnockback(GlobalPosition, 100.0f);
+		}
+		
+	}
 }

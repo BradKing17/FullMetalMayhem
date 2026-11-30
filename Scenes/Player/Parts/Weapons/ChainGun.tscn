@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d3orw4e0bcw7j"]
+
+[ext_resource type="PackedScene" uid="uid://fswfdrtyhbhj" path="res://Scenes/Player/Parts/Weapons/WeaponBase.tscn" id="1_oqv3b"]
+
+[node name="ChainGun" unique_id=1230198518 instance=ExtResource("1_oqv3b")]
+fireRate = 0.2
+isRaycast = true
+
+[node name="MeshInstance3D" parent="." index="0" unique_id=1246339407]
+transform = Transform3D(0.1, 0, 0, 0, -2.1855694e-08, -0.1, 0, 0.5, -4.371139e-09, 0, 0, 0)
+
+[node name="Muzzle" parent="MeshInstance3D" index="0" unique_id=598961760]
+transform = Transform3D(0.99999994, 0, 0, 0, -4.3711385e-08, 0.99999994, 0, -0.9999998, -4.3711395e-08, 0, 1.055272, -3.6235633e-08)

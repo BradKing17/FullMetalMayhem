@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b7m2abypto6y8"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_s1t60"]
+
+[node name="BaseLegs" type="Node3D" unique_id=517322170]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=12945516]
+mesh = SubResource("BoxMesh_s1t60")

@@ -3,7 +3,7 @@ using System;
 
 public partial class Player : CharacterBody3D
 {
-
+	public MechStats Stats;
 
 	[Export] private Camera3D playerCamera;
 
@@ -12,7 +12,10 @@ public partial class Player : CharacterBody3D
 	[Export] private float speed = 5.0f;
 	[Export] private float rotationSpeed = 5.0f;
 
-	bool immobilized = false;
+	[Export] private bool camAlignedMovement = false;
+
+
+	[Export] public bool immobilized = false;
 
 	[Export] private Label3D namePlate;
 	[Export] private Label sessionIdLabel;
@@ -25,8 +28,14 @@ public partial class Player : CharacterBody3D
 	[Export] private WeaponBase secondaryWeapon;
 	[Export] private float force = 50.0f;
 
+	[Export] private float health = 100.0f;
+	[Export] private float maxHealth = 100.0f;
+
+	[Export] private AnimationTree animTree;
+
 	Networking networking;
 	Global global;
+
 
 	
 	public override void _EnterTree()
@@ -58,6 +67,12 @@ public partial class Player : CharacterBody3D
 		
 	}
 
+	public void SetStats()
+	{	
+		health = maxHealth;
+	}
+
+
     public override void _Process(double delta)
     {
         base._Process(delta);
@@ -66,9 +81,19 @@ public partial class Player : CharacterBody3D
 		{
 			OpenMenu(menu.Visible);
 		}
-		if(Input.IsActionJustPressed("fire"))
+		if(Input.IsActionPressed("fire"))
 		{
-			primaryWeapon.Shoot();
+			if(primaryWeapon != null)
+			{
+				primaryWeapon.Shoot();
+			}
+		}
+		if(Input.IsActionPressed("altfire"))
+		{
+			if(secondaryWeapon != null)
+			{
+				secondaryWeapon.Shoot();
+			}
 		}
 	}
 
@@ -78,7 +103,8 @@ public partial class Player : CharacterBody3D
 		{
 			return;
 		}
-		if(!immobilized){
+		if(!immobilized)
+		{
 			Vector3 velocity = Velocity;
 
 			// Add the gravity.
@@ -90,7 +116,15 @@ public partial class Player : CharacterBody3D
 			// Get the input direction and handle the movement/deceleration.
 			// As good practice, you should replace UI actions with custom gameplay actions.
 			Vector2 inputDir = Input.GetVector("left", "right", "forward", "backward");
-			Vector3 direction = (Transform.Basis * new Vector3(inputDir.X, 0, inputDir.Y)).Normalized();
+			Vector3 direction;
+			if(!camAlignedMovement)
+			{
+				 direction = -(playerMesh.Transform.Basis * new Vector3(inputDir.X, 0, inputDir.Y)).Normalized();
+			}
+			else
+			{
+				 direction = (playerCamera.Transform.Basis * new Vector3(inputDir.X, 0, inputDir.Y)).Normalized();
+			}
 			if (direction != Vector3.Zero)
 			{
 				velocity.X = direction.X * speed;
@@ -129,6 +163,8 @@ public partial class Player : CharacterBody3D
 					playerMesh.GlobalRotation.Z
 				);
 			}
+			var speedRatio = velocity.Length()/speed;
+			animTree.Set("parameters/Locomotion/blend_position", speedRatio);
 			MoveAndSlide();
 		}
 	}
@@ -147,5 +183,64 @@ public partial class Player : CharacterBody3D
 		}
 	}
 
+	public void TakeDamage(float damage)
+	{
+		if (!Multiplayer.IsServer())
+		return;
+
+		health -= damage;
+		GD.Print(health);
+
+		if (health <= 0)
+		{
+			Die();
+		}
+	}
+
+	public void Die()
+	{
+		if (Multiplayer.IsServer())
+		{
+			global.RespawnPlayer(this);
+		}
+		else
+		{
+			global.RpcId(
+				1,
+				nameof(Global.RequestRespawn)
+			);
+		}
+	}
+
+	[Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true)]
+	public void SetDeadState(bool dead)
+	{
+		immobilized = dead;
+
+		if (dead)
+		{
+			CollisionLayer = 0;
+			CollisionMask = 0;
+			Hide();
+		}
+		else
+		{
+			CollisionLayer = 1;
+			CollisionMask = 1;
+			Show();
+		}
+	}
+		
+
+	[Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true)]
+	public void RespawnOnClient(Vector3 spawnPosition)
+	{
+		GD.Print("Respawned");
+
+		immobilized = false;
+
+		GlobalPosition = spawnPosition;
+		Rpc(nameof(SetDeadState), false);
+	}
 
 }
