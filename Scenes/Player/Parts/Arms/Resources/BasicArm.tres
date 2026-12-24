@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ArmPart" format=3 uid="uid://nbt2eutccj51"]
+
+[ext_resource type="Script" uid="uid://tfkl6bo7ihv2" path="res://Scenes/Player/Parts/Scripts/ArmPart.cs" id="1_ix1un"]
+[ext_resource type="PackedScene" uid="uid://doxqu676cr44s" path="res://Scenes/Player/Parts/Arms/Scenes/Base Arm.tscn" id="2_cx0t5"]
+
+[resource]
+script = ExtResource("1_ix1un")
+stability = 10.0
+partName = "Basic Arm"
+visualPart = ExtResource("2_cx0t5")
+metadata/_custom_type_script = "uid://tfkl6bo7ihv2"

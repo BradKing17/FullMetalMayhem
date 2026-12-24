@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d3orw4e0bcw7j"]
 
-[ext_resource type="PackedScene" uid="uid://fswfdrtyhbhj" path="res://Scenes/Player/Parts/Weapons/WeaponBase.tscn" id="1_oqv3b"]
+[ext_resource type="PackedScene" uid="uid://fswfdrtyhbhj" path="res://Scenes/Player/Parts/Weapons/Scenes/WeaponBase.tscn" id="1_oqv3b"]
 
 [node name="ChainGun" unique_id=1230198518 instance=ExtResource("1_oqv3b")]
 fireRate = 0.2

@@ -3,6 +3,7 @@ using GodotPlugins.Game;
 using Microsoft.VisualBasic;
 using System;
 using System.ComponentModel.DataAnnotations;
+using System.Collections.Generic;
 
 
 [GlobalClass]
@@ -41,13 +42,17 @@ public partial class Networking : Node
 		tubeClient.Call("join_session", sessionId);
 	}
  	public void StartServer()
-	{
-		enetPeer.CreateServer(port, 10);
-		Multiplayer.MultiplayerPeer = enetPeer;
-		GD.Print("Server started on port: " + port);
-		Multiplayer.PeerConnected += (id) => AddPlayer((int)id);
-		Multiplayer.PeerDisconnected += (id) => RemovePlayer((int)id);	
-	}
+{
+    enetPeer.CreateServer(port, 10);
+    Multiplayer.MultiplayerPeer = enetPeer;
+
+    Multiplayer.PeerConnected += (id) => AddPlayer((int)id);
+    Multiplayer.PeerDisconnected += (id) => RemovePlayer((int)id);
+
+    AddPlayer(1);
+
+    GD.Print("Server started on port: " + port);
+}
 
 	public void JoinServer()
 	{
@@ -80,18 +85,28 @@ public partial class Networking : Node
 	}
 
 	private void AddPlayer(int id)
-	{
-		if((id == 1) && Multiplayer.MultiplayerPeer is ENetMultiplayerPeer)
-		{
-			return;
-		}
+{
+    string playerName = id.ToString();
 
-		GD.Print("Player connected with ID: " + id);
+    // Don't spawn duplicates.
+    if (GetTree().CurrentScene.HasNode(playerName))
+        return;
 
-		var newPlayer = GD.Load<PackedScene>("res://Scenes/Player/Player.tscn").Instantiate();
-		newPlayer.Name = "" + id;
-		GetTree().CurrentScene.AddChild(newPlayer, true);	
-	}
+    GD.Print("Spawning player with ID: " + id);
+
+    var playerScene = GD.Load<PackedScene>(
+        "res://Scenes/Player/Player.tscn"
+    );
+
+    Player newPlayer = playerScene.Instantiate<Player>();
+
+    newPlayer.Name = playerName;
+
+    // Give this player authority over their own player node.
+    newPlayer.SetMultiplayerAuthority(id, true);
+
+    GetTree().CurrentScene.AddChild(newPlayer, true);
+}
 
 	private void RemovePlayer(int id)
 	{
@@ -121,5 +136,141 @@ public partial class Networking : Node
 		{
 			tubeClient.Call("leave_session");
 		}
+	}
+
+	[Rpc(MultiplayerApi.RpcMode.AnyPeer)]
+	public void RequestLoadoutRpc(
+		string core,
+		string head,
+		string leftArm,
+		string rightArm,
+		string legs,
+		string leftWeapon,
+		string rightWeapon)
+	{
+		if (!Multiplayer.IsServer())
+			return;
+
+		long senderId = Multiplayer.GetRemoteSenderId();
+
+		// Make sure the player exists.
+		Node player = GetTree().CurrentScene.GetNodeOrNull(
+			senderId.ToString()
+		);
+
+		if (player == null)
+			return;
+
+		DistributeLoadout(
+			senderId,
+			core, head, leftArm, rightArm,
+			legs, leftWeapon, rightWeapon
+		);
+	}
+
+	public void SubmitLoadout(MechLoadout loadout)
+	{
+		if (loadout == null)
+			return;
+
+		string core = GetPath(loadout.core);
+		string head = GetPath(loadout.head);
+		string leftArm = GetPath(loadout.arms);
+		string rightArm = GetPath(loadout.arms);
+		string legs = GetPath(loadout.legs);
+		string leftWeapon = GetPath(loadout.leftWeapon);
+		string rightWeapon = GetPath(loadout.rightWeapon);
+
+		// Host submits directly.
+		if (Multiplayer.IsServer())
+		{
+			DistributeLoadout(
+				Multiplayer.GetUniqueId(),
+				core, head, leftArm, rightArm,
+				legs, leftWeapon, rightWeapon
+			);
+		}
+		else
+		{
+			// Clients send their loadout to the server.
+			RpcId(
+				1,
+				nameof(RequestLoadoutRpc),
+				core, head, leftArm, rightArm,
+				legs, leftWeapon, rightWeapon
+			);
+		}
+	}
+
+	private string GetPath(Resource part)
+	{
+		return part?.ResourcePath ?? "";
+	}
+
+	private void DistributeLoadout(
+    long peerId,
+    string core,
+    string head,
+    string leftArm,
+    string rightArm,
+    string legs,
+    string leftWeapon,
+    string rightWeapon)
+	{
+		if (!Multiplayer.IsServer())
+			return;
+
+		Rpc(
+			nameof(ReceiveLoadoutRpc),
+			peerId,
+			core, head, leftArm, rightArm,
+			legs, leftWeapon, rightWeapon
+		);
+	}
+
+	[Rpc(
+    MultiplayerApi.RpcMode.Authority,
+    CallLocal = true
+)]
+	public void ReceiveLoadoutRpc(
+		long peerId,
+		string core,
+		string head,
+		string leftArm,
+		string rightArm,
+		string legs,
+		string leftWeapon,
+		string rightWeapon)
+	{
+		Player player = GetTree().CurrentScene
+			.GetNodeOrNull<Player>(peerId.ToString());
+
+		if (player == null)
+		{
+			GD.PrintErr("Could not find player: ", peerId);
+			return;
+		}
+
+		MechLoadout loadout = new MechLoadout
+		{
+			core = LoadPart<CorePart>(core),
+			head = LoadPart<HeadPart>(head),
+			arms = LoadPart<ArmPart>(leftArm),
+			legs = LoadPart<LegPart>(legs),
+			leftWeapon = LoadPart<WeaponPart>(leftWeapon),
+			rightWeapon = LoadPart<WeaponPart>(rightWeapon)
+		};
+
+		player.assembly.Build(loadout);
+
+		//player.RecalculateStats(loadout);
+	}
+
+	private T LoadPart<T>(string path) where T : Resource
+	{
+		if (string.IsNullOrEmpty(path))
+			return null;
+
+		return ResourceLoader.Load<T>(path);
 	}
 }

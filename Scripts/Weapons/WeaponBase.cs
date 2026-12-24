@@ -45,56 +45,62 @@ public partial class WeaponBase : Node3D
 		}
 	}
 
-	public void Shoot()
-	{
-			if(canFire)
-				{
-				canFire = false;
-				if (!IsMultiplayerAuthority())
-					return;
+	public void Shoot(Vector3 shootPos)
+{
+    if (!canFire || ammo <= 0)
+        return;
 
+    canFire = false;
+    cooldown = fireRate;
 
-				if (Multiplayer.IsServer())
-				{
-					ammo--;
-					if(isRaycast)
-					{
-						global.ShootRay(
-						muzzle.GlobalPosition,
-						muzzle.GlobalTransform.Basis.Z,
-						spread,
-						rayDamage
-						);
-					}
-					else
-					{
-						global.ShootProjectile(
-						muzzle.GlobalPosition,
-						muzzle.GlobalTransform.Basis.Z,
-						projectile);
-					}
-				}
-				else
-				{
-					RpcId(1, nameof(RequestShoot),
-						muzzle.GlobalPosition,
-						muzzle.GlobalTransform.Basis.Z);
-				}
-			}
-	}
+    Vector3 direction = (shootPos - muzzle.GlobalPosition).Normalized();
+
+    if (Multiplayer.IsServer())
+    {
+        ServerShoot(muzzle.GlobalPosition, direction);
+    }
+    else
+    {
+        RpcId(1, nameof(RequestShoot),
+            muzzle.GlobalPosition,
+            direction);
+    }
+}
 
 	[Rpc(MultiplayerApi.RpcMode.AnyPeer)]
 	private void RequestShoot(Vector3 pos, Vector3 direction)
 	{
+		if (!Multiplayer.IsServer())
+			return;
+
+		ServerShoot(pos, direction);
+	}
+	private void ServerShoot(Vector3 pos, Vector3 direction)
+	{
+		if (!Multiplayer.IsServer())
+			return;
+
+		if (ammo <= 0)
+			return;
+
 		ammo--;
-		if(isRaycast)
+
+		if (isRaycast)
 		{
-			global.ShootRay(muzzle.GlobalPosition,muzzle.GlobalTransform.Basis.Z,spread, rayDamage);
+			global.ShootRay(
+				muzzle.GlobalPosition,
+				direction,
+				spread,
+				rayDamage
+			);
 		}
 		else
 		{
-			global.ShootProjectile(pos, direction, projectile);
-
+			global.ShootProjectile(
+				pos,
+				direction,
+				projectile
+			);
 		}
 	}
 }

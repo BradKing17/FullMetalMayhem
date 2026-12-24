@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HeadPart" format=3 uid="uid://bfh5jb37tabjf"]
+
+[ext_resource type="Script" uid="uid://bls6fq123dsdy" path="res://Scenes/Player/Parts/Scripts/HeadPart.cs" id="1_5w5ra"]
+[ext_resource type="PackedScene" uid="uid://dpfe14sauxm1p" path="res://Scenes/Player/Parts/Heads/Scenes/BasicHead.tscn" id="2_slpfh"]
+
+[resource]
+script = ExtResource("1_5w5ra")
+partName = "Basic Head"
+defence = 10.0
+visualPart = ExtResource("2_slpfh")
+metadata/_custom_type_script = "uid://bls6fq123dsdy"

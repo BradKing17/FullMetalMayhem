@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d28x5jt0umnmq"]
+
+[ext_resource type="Script" uid="uid://0gach4sf2w5v" path="res://Scripts/HangarSetup.cs" id="1_0sqiv"]
+[ext_resource type="Resource" uid="uid://ey8vlgwlf65o" path="res://Scenes/Player/Parts/Cores/Resources/BasicCore.tres" id="2_glkj6"]
+[ext_resource type="Resource" uid="uid://nbt2eutccj51" path="res://Scenes/Player/Parts/Arms/Resources/BasicArm.tres" id="2_pirqg"]
+[ext_resource type="Script" uid="uid://j026q2xwgt58" path="res://Scenes/Player/MechLoadout.cs" id="3_krnvs"]
+[ext_resource type="Resource" uid="uid://34c2vo1dtni1" path="res://Scenes/Player/Parts/Legs/Resources/BasicLegs.tres" id="3_pirqg"]
+[ext_resource type="Resource" uid="uid://bfh5jb37tabjf" path="res://Scenes/Player/Parts/Heads/Resources/BasicHead.tres" id="4_gcqx6"]
+[ext_resource type="PackedScene" uid="uid://bvwj43m2f4ka8" path="res://Scripts/Characters/MechAssembler.tscn" id="4_pirqg"]
+[ext_resource type="Resource" uid="uid://cjigghb3j6lmm" path="res://Scenes/Player/Parts/Weapons/Resources/BasicWeapon.tres" id="5_ap08p"]
+
+[sub_resource type="Resource" id="Resource_s1t60"]
+script = ExtResource("3_krnvs")
+core = ExtResource("2_glkj6")
+head = ExtResource("4_gcqx6")
+arms = ExtResource("2_pirqg")
+legs = ExtResource("3_pirqg")
+leftWeapon = ExtResource("5_ap08p")
+rightWeapon = ExtResource("5_ap08p")
+metadata/_custom_type_script = "uid://j026q2xwgt58"
+
+[node name="Node3D" type="Node3D" unique_id=509707387 node_paths=PackedStringArray("assembly")]
+script = ExtResource("1_0sqiv")
+loadout = SubResource("Resource_s1t60")
+assembly = NodePath("MechAssembler")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=330128566]
+transform = Transform3D(0.8871191, 0, 0.4615406, 0, 1, 0, -0.4615406, 0, 0.8871191, 2, 2.5, 3)
+
+[node name="MechAssembler" parent="." unique_id=2087355364 instance=ExtResource("4_pirqg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=86751514]
+transform = Transform3D(1, 0, 0, 0, 0.82305175, 0.56796634, 0, -0.56796634, 0.82305175, 0, 2.7540946, 3.0943856)
+visible = false
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1788492149]
+transform = Transform3D(1, 0, 0, 0, 0.8230518, 0.5679664, 0, -0.5679664, 0.8230518, 0, 2.7540946, 3.0943856)

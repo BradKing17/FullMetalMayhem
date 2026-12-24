@@ -7,6 +7,8 @@
 
 [node name="WeaponBase" type="Node3D" unique_id=1230198518 node_paths=PackedStringArray("muzzle")]
 script = ExtResource("1_1knf0")
+fireRate = 0.1
+isRaycast = true
 projectile = ExtResource("2_3lgkl")
 muzzle = NodePath("MeshInstance3D/Muzzle")
 

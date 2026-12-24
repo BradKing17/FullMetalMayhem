@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b7m2abypto6y8"]
+
+[ext_resource type="PackedScene" uid="uid://dfqf7lg65fgik" path="res://Scenes/Player/Parts/Legs/Meshes/Basic Legs.glb" id="1_kgd53"]
+
+[node name="BaseLegs" type="Node3D" unique_id=517322170]
+
+[node name="Basic Legs" parent="." unique_id=239570753 instance=ExtResource("1_kgd53")]
+transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, 0, -2.3048432, 0)

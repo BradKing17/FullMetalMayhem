@@ -1,4 +1,5 @@
 using Godot;
+using System.Collections.Generic;
 using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
@@ -6,7 +7,7 @@ using System.Threading.Tasks;
 [GlobalClass]
 public partial class Global : Node
 {
-
+	private Dictionary<long, Player> players = new();
 	public static string userName = "";
 	public static  Node3D map;
 	public static  Node3D spawnContainer;
@@ -100,9 +101,9 @@ public partial class Global : Node
 			return;
 
 		// Tracer appearance.
-		float tracerLength = 0.8f;
-		float thickness = 0.1f;
-		float travelTime = 0.08f;
+		float tracerLength = 0.4f;
+		float thickness = 0.2f;
+		float travelTime = 0.1f;
 
 		var tracer = new MeshInstance3D();
 

@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://dmhiskcgun2yb" path="res://assets/kenney_mini-dungeon/Models/FBX format/Textures/colormap.png" id="2_fk4pr"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fk4pr"]
-radius = 0.6
-height = 2.4
+radius = 1.5
+height = 5.0
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_rp1h5"]
 properties/0/path = NodePath(".:health")
@@ -3206,14 +3206,14 @@ animPlayer = NodePath("character-orc/AnimationPlayer")
 healthLabel = NodePath("Label3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1222293610]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3635216, 0)
 shape = SubResource("CapsuleShape3D_fk4pr")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=686581563]
 replication_config = SubResource("SceneReplicationConfig_rp1h5")
 
 [node name="character-orc" type="Node3D" parent="." unique_id=315443253]
-transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, 0, 0, 0)
+transform = Transform3D(-5, 0, -7.54979e-07, 0, 5, 0, 7.54979e-07, 0, -5, 0, 0, 0)
 
 [node name="character-orc" type="Node3D" parent="character-orc" unique_id=2007607096]
 
@@ -3285,6 +3285,7 @@ libraries/ = SubResource("AnimationLibrary_xp13f")
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.32533798, 0.6525135)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="character-orc/Area3D" unique_id=1568495877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.40865e-08, 0, -0.3581987)
 shape = SubResource("BoxShape3D_s1t60")
 disabled = true
 

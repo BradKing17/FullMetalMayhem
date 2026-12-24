@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bvwj43m2f4ka8"]
+
+[ext_resource type="Script" uid="uid://dx8b4pafgkjvj" path="res://Scripts/Characters/MechAssembler.cs" id="1_uegsb"]
+
+[node name="MechAssembler" type="Node3D" unique_id=2087355364]
+script = ExtResource("1_uegsb")

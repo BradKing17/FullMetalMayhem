@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://do2hbddy5y64e"]
+
+[ext_resource type="PackedScene" uid="uid://bb2bodkld42w2" path="res://Scenes/Player/Parts/Cores/Meshes/Basic Core.glb" id="1_2so6h"]
+
+[node name="Node3D" type="Node3D" unique_id=1347387800]
+
+[node name="Attachments" type="Node3D" parent="." unique_id=925566201]
+
+[node name="Legs" type="Marker3D" parent="Attachments" unique_id=341150827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.38444805, 0)
+
+[node name="Head" type="Marker3D" parent="Attachments" unique_id=1235546516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55198777, 0)
+
+[node name="LeftArm" type="Marker3D" parent="Attachments" unique_id=721598896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.425, 0)
+
+[node name="RightArm" type="Marker3D" parent="Attachments" unique_id=2088434581]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.425, 0)
+
+[node name="BackRightWeapon" type="Marker3D" parent="Attachments" unique_id=1229409098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.5, -0.4)
+
+[node name="BackLeftWeapon" type="Marker3D" parent="Attachments" unique_id=1074394672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25035846, 0.5, -0.4)
+
+[node name="Basic Core" parent="." unique_id=85228416 instance=ExtResource("1_2so6h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.38458452, 0)

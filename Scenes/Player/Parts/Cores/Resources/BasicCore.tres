@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CorePart" format=3 uid="uid://ey8vlgwlf65o"]
+
+[ext_resource type="Script" uid="uid://dmklrj4fnxxhg" path="res://Scenes/Player/Parts/Scripts/CorePart.cs" id="1_hxlxy"]
+[ext_resource type="PackedScene" uid="uid://do2hbddy5y64e" path="res://Scenes/Player/Parts/Cores/Scenes/CoreTest.tscn" id="2_hxlxy"]
+
+[resource]
+script = ExtResource("1_hxlxy")
+energyCapacity = 100.0
+energyRecharge = 5.0
+partName = "Test Core"
+defence = 50.0
+cost = 100.0
+visualPart = ExtResource("2_hxlxy")
+metadata/_custom_type_script = "uid://dmklrj4fnxxhg"

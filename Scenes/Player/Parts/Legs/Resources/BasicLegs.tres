@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LegPart" format=3 uid="uid://34c2vo1dtni1"]
+
+[ext_resource type="Script" uid="uid://cs7o7lbfh6idl" path="res://Scenes/Player/Parts/Scripts/LegPart.cs" id="1_wcnpl"]
+[ext_resource type="PackedScene" uid="uid://b7m2abypto6y8" path="res://Scenes/Player/Parts/Legs/Scenes/BaseLegs.tscn" id="2_rayaq"]
+
+[resource]
+script = ExtResource("1_wcnpl")
+movementSpeed = 100.0
+turningSpeed = 10.0
+boostSpeed = 10.0
+boostEfficiency = 10.0
+movementMode = 1
+partName = "Basic Legs"
+defence = 50.0
+visualPart = ExtResource("2_rayaq")
+metadata/_custom_type_script = "uid://cs7o7lbfh6idl"

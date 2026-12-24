@@ -1,6 +1,7 @@
 using Godot;
 using System;
 
+[GlobalClass]
 public partial class CorePart : MechPart
 {
     [Export] public float energyCapacity;

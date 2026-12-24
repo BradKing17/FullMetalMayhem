@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dpfe14sauxm1p"]
+
+[ext_resource type="PackedScene" uid="uid://cmsvxi3uxy83u" path="res://Scenes/Player/Parts/Heads/Meshes/BaseHead.fbx" id="1_krsyb"]
+
+[node name="BasicHead" type="Node3D" unique_id=1297744542]
+
+[node name="BaseHead" parent="." unique_id=875443949 instance=ExtResource("1_krsyb")]
