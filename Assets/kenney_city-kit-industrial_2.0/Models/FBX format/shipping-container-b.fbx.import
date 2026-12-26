@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://crv2sfs4rwdno"
-path="res://.godot/imported/shipping-container-b.fbx-9b3463c0481f6eab27ae851fbb61d0a3.scn"
+path="res://.godot/imported/shipping-container-b.fbx-cfbac4f3736e99eed9f85d493111b3d7.scn"
 
 [deps]
 
-source_file="res://assets/kenney_city-kit-industrial_2.0/Models/FBX format/shipping-container-b.fbx"
-dest_files=["res://.godot/imported/shipping-container-b.fbx-9b3463c0481f6eab27ae851fbb61d0a3.scn"]
+source_file="res://Assets/kenney_city-kit-industrial_2.0/Models/FBX format/shipping-container-b.fbx"
+dest_files=["res://.godot/imported/shipping-container-b.fbx-cfbac4f3736e99eed9f85d493111b3d7.scn"]
 
 [params]
 
@@ -17,6 +17,7 @@ nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0

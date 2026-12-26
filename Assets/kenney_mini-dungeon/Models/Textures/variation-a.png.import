@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d4h5ii0qqcpw5"
-path="res://.godot/imported/variation-a.png-e21c8420e2cf63c5237b640f4f3d62eb.ctex"
+path="res://.godot/imported/variation-a.png-dea28f5459fe5cb9363e1f049134188d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/kenney_mini-dungeon/Models/Textures/variation-a.png"
-dest_files=["res://.godot/imported/variation-a.png-e21c8420e2cf63c5237b640f4f3d62eb.ctex"]
+source_file="res://Assets/kenney_mini-dungeon/Models/Textures/variation-a.png"
+dest_files=["res://.godot/imported/variation-a.png-dea28f5459fe5cb9363e1f049134188d.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

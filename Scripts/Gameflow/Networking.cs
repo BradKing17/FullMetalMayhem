@@ -18,6 +18,8 @@ public partial class Networking : Node
 	private int port = 9999;
 	private string ipAddress = "127.0.0.1";
 
+	private readonly HashSet<int> _pendingPlayerIds = new();
+
 	public Node main;
 
 	public override void _Ready()
@@ -85,28 +87,47 @@ public partial class Networking : Node
 	}
 
 	private void AddPlayer(int id)
-{
-    string playerName = id.ToString();
+	{
+		Node currentScene = GetTree().CurrentScene;
+			var mapGenerator = currentScene.FindChild("MapGenerator", true, false) as MapGenerator;
 
-    // Don't spawn duplicates.
-    if (GetTree().CurrentScene.HasNode(playerName))
-        return;
+			if (mapGenerator != null && !mapGenerator.IsGenerated)
+			{
+				_pendingPlayerIds.Add(id);
+				mapGenerator.GenerationCompleted -= OnMapGenerationCompleted;
+				mapGenerator.GenerationCompleted += OnMapGenerationCompleted;
+				return;
+			}
 
-    GD.Print("Spawning player with ID: " + id);
+			if (currentScene.HasNode(id.ToString()))
+				return;
 
-    var playerScene = GD.Load<PackedScene>(
-        "res://Scenes/Player/Player.tscn"
-    );
+			GD.Print("Spawning player with ID: " + id);
 
-    Player newPlayer = playerScene.Instantiate<Player>();
+			var playerScene = GD.Load<PackedScene>("res://Scenes/Player/Player.tscn");
+			Player newPlayer = playerScene.Instantiate<Player>();
+			newPlayer.Name = id.ToString();
+			newPlayer.SetMultiplayerAuthority(id, true);
+			currentScene.AddChild(newPlayer, true);
 
-    newPlayer.Name = playerName;
+			if (mapGenerator != null)
+				newPlayer.GlobalPosition = mapGenerator.GetSpawnPositionForPlayer(id);
+    }
 
-    // Give this player authority over their own player node.
-    newPlayer.SetMultiplayerAuthority(id, true);
+	  private void OnMapGenerationCompleted()
+    {
+        Node currentScene = GetTree().CurrentScene;
+        var mapGenerator = currentScene.FindChild("MapGenerator", true, false) as MapGenerator;
 
-    GetTree().CurrentScene.AddChild(newPlayer, true);
-}
+        if (mapGenerator != null)
+            mapGenerator.GenerationCompleted -= OnMapGenerationCompleted;
+
+        var pendingIds = new List<int>(_pendingPlayerIds);
+        _pendingPlayerIds.Clear();
+
+        foreach (int id in pendingIds)
+            AddPlayer(id);
+    }
 
 	private void RemovePlayer(int id)
 	{

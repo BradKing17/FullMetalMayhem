@@ -73,7 +73,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.053466797)
 shape = SubResource("CapsuleShape3D_ft8w5")
 
 [node name="PlayerCamera" type="Camera3D" parent="." unique_id=357828917]
-transform = Transform3D(0.7071068, -0.4648345, 0.5328498, 0, 0.7535634, 0.6573753, -0.7071068, -0.4648345, 0.5328498, 13.746044, 13.407414, 12.913168)
+transform = Transform3D(0.70710677, -0.49999997, 0.49999997, 0, 0.70710677, 0.70710677, -0.70710677, -0.49999997, 0.49999997, 15, 15, 15)
 fov = 90.0
 size = 25.0
 near = 0.001

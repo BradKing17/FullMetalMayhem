@@ -20,7 +20,8 @@ public partial class MainMenu : CanvasLayer
 
 	[Export] private PackedScene mainScene;
 	[Export] private PackedScene playerScene;
-
+	
+	[Export] private MapGenerator mapGenerator;
 	Networking networking;
 
 
@@ -105,8 +106,10 @@ public partial class MainMenu : CanvasLayer
 
 	private void CreateWorld()
 	{
+
 		var scene = mainScene.Instantiate();
 		GetTree().CurrentScene.AddChild(scene, true);
+		mapGenerator.GenerateDungeon();
 		Hide();
 	}
 

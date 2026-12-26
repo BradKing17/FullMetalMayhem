@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://drsijqyypiffj"
-path="res://.godot/imported/chimney-large.fbx-55cc3e3db193b55f4b5a68346fe570c4.scn"
+path="res://.godot/imported/chimney-large.fbx-d0245ebf32d38f795d8bf0aa20937f46.scn"
 
 [deps]
 
-source_file="res://assets/kenney_city-kit-industrial_2.0/Models/FBX format/chimney-large.fbx"
-dest_files=["res://.godot/imported/chimney-large.fbx-55cc3e3db193b55f4b5a68346fe570c4.scn"]
+source_file="res://Assets/kenney_city-kit-industrial_2.0/Models/FBX format/chimney-large.fbx"
+dest_files=["res://.godot/imported/chimney-large.fbx-d0245ebf32d38f795d8bf0aa20937f46.scn"]
 
 [params]
 
@@ -17,6 +17,7 @@ nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0

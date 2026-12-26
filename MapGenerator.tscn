@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cut0s7xfr4by3"]
+
+[ext_resource type="Script" uid="uid://d1vuh3ila55al" path="res://Scripts/MapGenerator.cs" id="1_tpkai"]
+
+[node name="Node3D" type="Node3D" unique_id=1520714568]
+script = ExtResource("1_tpkai")
+TileSize = 5.0
+CorridorWidth = 1

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://blbarofotdbv4"]
 
-[ext_resource type="Texture2D" uid="uid://ed44j8f3a8us" path="res://assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr" id="1_mk31d"]
-[ext_resource type="Shader" uid="uid://dpyjfifr8g2bl" path="res://assets/BinbunVFX_Vol2/shared/shader/checker.gdshader" id="2_cbdyk"]
-[ext_resource type="PackedScene" uid="uid://chqijevfxuhpd" path="res://assets/BinbunVFX_Vol2/ExplosionFX/effects/ground/vfx_ground_explosion_01.tscn" id="4_2qy2g"]
-[ext_resource type="PackedScene" uid="uid://6okj4uhag0tm" path="res://assets/BinbunVFX_Vol2/ExplosionFX/effects/air/vfx_air_explosion_01.tscn" id="9_ukkp8"]
-[ext_resource type="PackedScene" uid="uid://s6dwn56csbw1" path="res://assets/BinbunVFX_Vol2/ExplosionFX/effects/nuke/vfx_nuke_explosion_01.tscn" id="17_4dw45"]
+[ext_resource type="Texture2D" uid="uid://ed44j8f3a8us" path="res://Assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr" id="1_mk31d"]
+[ext_resource type="Shader" uid="uid://dpyjfifr8g2bl" path="res://Assets/BinbunVFX_Vol2/shared/shader/checker.gdshader" id="2_cbdyk"]
+[ext_resource type="PackedScene" uid="uid://chqijevfxuhpd" path="res://Assets/BinbunVFX_Vol2/ExplosionFX/effects/ground/vfx_ground_explosion_01.tscn" id="4_2qy2g"]
+[ext_resource type="PackedScene" uid="uid://6okj4uhag0tm" path="res://Assets/BinbunVFX_Vol2/ExplosionFX/effects/air/vfx_air_explosion_01.tscn" id="9_ukkp8"]
+[ext_resource type="PackedScene" uid="uid://s6dwn56csbw1" path="res://Assets/BinbunVFX_Vol2/ExplosionFX/effects/nuke/vfx_nuke_explosion_01.tscn" id="17_4dw45"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_ip3vt"]
 

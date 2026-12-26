@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://q5uyy3x1oduo"
-path="res://.godot/imported/building-d.fbx-0e40f7b30ae1143f23697af0b3a4d7c9.scn"
+path="res://.godot/imported/building-d.fbx-27570fe8fcbbad26ba3734e07c79a41d.scn"
 
 [deps]
 
-source_file="res://assets/kenney_city-kit-industrial_2.0/Models/FBX format/building-d.fbx"
-dest_files=["res://.godot/imported/building-d.fbx-0e40f7b30ae1143f23697af0b3a4d7c9.scn"]
+source_file="res://Assets/kenney_city-kit-industrial_2.0/Models/FBX format/building-d.fbx"
+dest_files=["res://.godot/imported/building-d.fbx-27570fe8fcbbad26ba3734e07c79a41d.scn"]
 
 [params]
 
@@ -17,6 +17,7 @@ nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0

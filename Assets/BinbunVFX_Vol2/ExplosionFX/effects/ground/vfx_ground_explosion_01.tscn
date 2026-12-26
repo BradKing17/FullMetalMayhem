@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://chqijevfxuhpd"]
 
-[ext_resource type="Script" uid="uid://bcv04jfmytubp" path="res://assets/BinbunVFX_Vol2/ExplosionFX/script/VFXExplosionBB.gd" id="1_4cny8"]
-[ext_resource type="Shader" uid="uid://bqxoei52bgt16" path="res://assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_core.gdshader" id="2_1ad23"]
-[ext_resource type="Shader" uid="uid://txd0xbu468x8" path="res://assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_smoke.gdshader" id="3_0u4ak"]
-[ext_resource type="Shader" uid="uid://cmquaytwbdd1m" path="res://assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_rings.gdshader" id="4_bpqph"]
-[ext_resource type="Shader" uid="uid://b4nf6d0lcro5s" path="res://assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_impact.gdshader" id="5_tqo15"]
-[ext_resource type="Shader" uid="uid://cqh5jsyakexn4" path="res://assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_trails.gdshader" id="6_wqpyr"]
-[ext_resource type="Shader" uid="uid://cwj1vcapg605s" path="res://assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_bits.gdshader" id="7_ughyj"]
-[ext_resource type="Shader" uid="uid://qt2jiuvra1rw" path="res://assets/BinbunVFX_Vol2/ExplosionFX/shader/smoke_trail.gdshader" id="8_rdrri"]
-[ext_resource type="Script" uid="uid://bqwk22tl78g34" path="res://assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd" id="9_n1577"]
+[ext_resource type="Script" uid="uid://bcv04jfmytubp" path="res://Assets/BinbunVFX_Vol2/ExplosionFX/script/VFXExplosionBB.gd" id="1_4cny8"]
+[ext_resource type="Shader" uid="uid://bqxoei52bgt16" path="res://Assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_core.gdshader" id="2_1ad23"]
+[ext_resource type="Shader" uid="uid://txd0xbu468x8" path="res://Assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_smoke.gdshader" id="3_0u4ak"]
+[ext_resource type="Shader" uid="uid://cmquaytwbdd1m" path="res://Assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_rings.gdshader" id="4_bpqph"]
+[ext_resource type="Shader" uid="uid://b4nf6d0lcro5s" path="res://Assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_impact.gdshader" id="5_tqo15"]
+[ext_resource type="Shader" uid="uid://cqh5jsyakexn4" path="res://Assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_trails.gdshader" id="6_wqpyr"]
+[ext_resource type="Shader" uid="uid://cwj1vcapg605s" path="res://Assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_bits.gdshader" id="7_ughyj"]
+[ext_resource type="Shader" uid="uid://qt2jiuvra1rw" path="res://Assets/BinbunVFX_Vol2/ExplosionFX/shader/smoke_trail.gdshader" id="8_rdrri"]
+[ext_resource type="Script" uid="uid://bqwk22tl78g34" path="res://Assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd" id="9_n1577"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_4cny8"]
 noise_type = 2

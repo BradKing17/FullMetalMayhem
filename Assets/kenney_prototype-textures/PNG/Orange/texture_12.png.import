@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://chmh11nt6l44a"
-path="res://.godot/imported/texture_12.png-60b7ac80637a5348f6208b2f66043f67.ctex"
+path="res://.godot/imported/texture_12.png-a0b85ea1665c4dae7854f1630e0efaaa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/kenney_prototype-textures/PNG/Orange/texture_12.png"
-dest_files=["res://.godot/imported/texture_12.png-60b7ac80637a5348f6208b2f66043f67.ctex"]
+source_file="res://Assets/kenney_prototype-textures/PNG/Orange/texture_12.png"
+dest_files=["res://.godot/imported/texture_12.png-a0b85ea1665c4dae7854f1630e0efaaa.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

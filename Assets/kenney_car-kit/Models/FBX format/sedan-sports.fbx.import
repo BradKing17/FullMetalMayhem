@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d2lwvl2xg8c3g"
-path="res://.godot/imported/sedan-sports.fbx-1ee0e0ff1cd2b9050164b3f95f6483f6.scn"
+path="res://.godot/imported/sedan-sports.fbx-2da59a687d5c2ad989e25279ba7b03fd.scn"
 
 [deps]
 
-source_file="res://assets/kenney_car-kit/Models/FBX format/sedan-sports.fbx"
-dest_files=["res://.godot/imported/sedan-sports.fbx-1ee0e0ff1cd2b9050164b3f95f6483f6.scn"]
+source_file="res://Assets/kenney_car-kit/Models/FBX format/sedan-sports.fbx"
+dest_files=["res://.godot/imported/sedan-sports.fbx-2da59a687d5c2ad989e25279ba7b03fd.scn"]
 
 [params]
 
@@ -17,6 +17,7 @@ nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0

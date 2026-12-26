@@ -1,127 +1,127 @@
-[gd_scene load_steps=3 format=3 uid="uid://ckrifxh4o768d"]
+[gd_scene format=3 uid="uid://ckrifxh4o768d"]
 
 [ext_resource type="Theme" uid="uid://bcibt73qths3g" path="res://addons/tube/inspector/theme.tres" id="1_6pmfw"]
 [ext_resource type="Script" uid="uid://qcomcx6e48wn" path="res://addons/tube/inspector/peer_control.gd" id="1_kiw0h"]
 
-[node name="PeerControl" type="MarginContainer"]
+[node name="PeerControl" type="MarginContainer" unique_id=902339133]
 offset_right = 523.0
 offset_bottom = 161.0
 theme = ExtResource("1_6pmfw")
 script = ExtResource("1_kiw0h")
 
-[node name="PingTimer" type="Timer" parent="."]
+[node name="PingTimer" type="Timer" parent="." unique_id=1557549723]
 unique_name_in_owner = true
 one_shot = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1285968913]
 layout_mode = 2
 
-[node name="HeaderContainer" type="HBoxContainer" parent="VBoxContainer"]
+[node name="HeaderContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=349065675]
 layout_mode = 2
 
-[node name="IdLabel" type="Label" parent="VBoxContainer/HeaderContainer"]
+[node name="IdLabel" type="Label" parent="VBoxContainer/HeaderContainer" unique_id=1403517360]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"LabelH3"
 text = "00000000000000000000"
 
-[node name="AddressLabel" type="Label" parent="VBoxContainer/HeaderContainer"]
+[node name="AddressLabel" type="Label" parent="VBoxContainer/HeaderContainer" unique_id=501370984]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_type_variation = &"LabelH3"
 text = "00000000000000000000"
 
-[node name="GridContainer" type="GridContainer" parent="VBoxContainer"]
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer" unique_id=2145924720]
 layout_mode = 2
 columns = 2
 
-[node name="StatesContainer" type="VBoxContainer" parent="VBoxContainer/GridContainer"]
+[node name="StatesContainer" type="VBoxContainer" parent="VBoxContainer/GridContainer" unique_id=1754089435]
 layout_mode = 2
 
-[node name="ConnectionStateContainer" type="HBoxContainer" parent="VBoxContainer/GridContainer/StatesContainer"]
+[node name="ConnectionStateContainer" type="HBoxContainer" parent="VBoxContainer/GridContainer/StatesContainer" unique_id=1114737725]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 4
 
-[node name="Label" type="Label" parent="VBoxContainer/GridContainer/StatesContainer/ConnectionStateContainer"]
+[node name="Label" type="Label" parent="VBoxContainer/GridContainer/StatesContainer/ConnectionStateContainer" unique_id=1768930294]
 custom_minimum_size = Vector2(114, 0)
 layout_mode = 2
 theme_type_variation = &"LabelH3"
 text = "Connection"
 
-[node name="ConnectionStateIndicator" type="Panel" parent="VBoxContainer/GridContainer/StatesContainer/ConnectionStateContainer"]
+[node name="ConnectionStateIndicator" type="Panel" parent="VBoxContainer/GridContainer/StatesContainer/ConnectionStateContainer" unique_id=1192728721]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(24, 12)
 layout_mode = 2
 size_flags_vertical = 4
 theme_type_variation = &"PanelIndicator"
 
-[node name="ConnectionStateLabel" type="Label" parent="VBoxContainer/GridContainer/StatesContainer/ConnectionStateContainer"]
+[node name="ConnectionStateLabel" type="Label" parent="VBoxContainer/GridContainer/StatesContainer/ConnectionStateContainer" unique_id=1979351641]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"LabelH2"
 text = "STATE"
 
-[node name="GatheringStateContainer" type="HBoxContainer" parent="VBoxContainer/GridContainer/StatesContainer"]
+[node name="GatheringStateContainer" type="HBoxContainer" parent="VBoxContainer/GridContainer/StatesContainer" unique_id=1698206080]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 4
 
-[node name="Label" type="Label" parent="VBoxContainer/GridContainer/StatesContainer/GatheringStateContainer"]
+[node name="Label" type="Label" parent="VBoxContainer/GridContainer/StatesContainer/GatheringStateContainer" unique_id=1541931156]
 custom_minimum_size = Vector2(114, 0)
 layout_mode = 2
 theme_type_variation = &"LabelH3"
 text = "Gathering"
 
-[node name="GatheringStateIndicator" type="Panel" parent="VBoxContainer/GridContainer/StatesContainer/GatheringStateContainer"]
+[node name="GatheringStateIndicator" type="Panel" parent="VBoxContainer/GridContainer/StatesContainer/GatheringStateContainer" unique_id=355596254]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(24, 12)
 layout_mode = 2
 size_flags_vertical = 4
 theme_type_variation = &"PanelIndicator"
 
-[node name="GatheringStateLabel" type="Label" parent="VBoxContainer/GridContainer/StatesContainer/GatheringStateContainer"]
+[node name="GatheringStateLabel" type="Label" parent="VBoxContainer/GridContainer/StatesContainer/GatheringStateContainer" unique_id=352559965]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"LabelH2"
 text = "STATE"
 
-[node name="SignalingStateContainer" type="HBoxContainer" parent="VBoxContainer/GridContainer/StatesContainer"]
+[node name="SignalingStateContainer" type="HBoxContainer" parent="VBoxContainer/GridContainer/StatesContainer" unique_id=1044446689]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 4
 
-[node name="Label" type="Label" parent="VBoxContainer/GridContainer/StatesContainer/SignalingStateContainer"]
+[node name="Label" type="Label" parent="VBoxContainer/GridContainer/StatesContainer/SignalingStateContainer" unique_id=989698487]
 custom_minimum_size = Vector2(114, 0)
 layout_mode = 2
 theme_type_variation = &"LabelH3"
 text = "Signaling"
 
-[node name="SignalingStateIndicator" type="Panel" parent="VBoxContainer/GridContainer/StatesContainer/SignalingStateContainer"]
+[node name="SignalingStateIndicator" type="Panel" parent="VBoxContainer/GridContainer/StatesContainer/SignalingStateContainer" unique_id=1723805159]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(24, 12)
 layout_mode = 2
 size_flags_vertical = 4
 theme_type_variation = &"PanelIndicator"
 
-[node name="SignalingStateLabel" type="Label" parent="VBoxContainer/GridContainer/StatesContainer/SignalingStateContainer"]
+[node name="SignalingStateLabel" type="Label" parent="VBoxContainer/GridContainer/StatesContainer/SignalingStateContainer" unique_id=1342528362]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"LabelH2"
 text = "STATE"
 
-[node name="ChannelsContainer" type="HBoxContainer" parent="VBoxContainer/GridContainer"]
+[node name="ChannelsContainer" type="HBoxContainer" parent="VBoxContainer/GridContainer" unique_id=1915094381]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ChannelsLabel" type="Label" parent="VBoxContainer/GridContainer/ChannelsContainer"]
+[node name="ChannelsLabel" type="Label" parent="VBoxContainer/GridContainer/ChannelsContainer" unique_id=104497036]
 layout_mode = 2
 size_flags_vertical = 0
 theme_type_variation = &"LabelH3"
 text = "Channels"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/GridContainer/ChannelsContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/GridContainer/ChannelsContainer" unique_id=685577767]
 custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -129,85 +129,85 @@ size_flags_vertical = 3
 follow_focus = true
 horizontal_scroll_mode = 0
 
-[node name="ChannelsContainer" type="VBoxContainer" parent="VBoxContainer/GridContainer/ChannelsContainer/ScrollContainer"]
+[node name="ChannelsContainer" type="VBoxContainer" parent="VBoxContainer/GridContainer/ChannelsContainer/ScrollContainer" unique_id=417889565]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TimesContainer" type="VBoxContainer" parent="VBoxContainer/GridContainer"]
+[node name="TimesContainer" type="VBoxContainer" parent="VBoxContainer/GridContainer" unique_id=478229367]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 
-[node name="ConnectingTimeContainer" type="HBoxContainer" parent="VBoxContainer/GridContainer/TimesContainer"]
+[node name="ConnectingTimeContainer" type="HBoxContainer" parent="VBoxContainer/GridContainer/TimesContainer" unique_id=1765720204]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/GridContainer/TimesContainer/ConnectingTimeContainer"]
+[node name="Label" type="Label" parent="VBoxContainer/GridContainer/TimesContainer/ConnectingTimeContainer" unique_id=655524146]
 layout_mode = 2
 theme_type_variation = &"LabelH3"
 text = "Connecting time"
 
-[node name="ConnectingTimeLabel" type="Label" parent="VBoxContainer/GridContainer/TimesContainer/ConnectingTimeContainer"]
+[node name="ConnectingTimeLabel" type="Label" parent="VBoxContainer/GridContainer/TimesContainer/ConnectingTimeContainer" unique_id=128111809]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"LabelH2"
 text = "00.000"
 
-[node name="SecondLabel" type="Label" parent="VBoxContainer/GridContainer/TimesContainer/ConnectingTimeContainer"]
+[node name="SecondLabel" type="Label" parent="VBoxContainer/GridContainer/TimesContainer/ConnectingTimeContainer" unique_id=214771558]
 layout_mode = 2
 theme_type_variation = &"LabelH3"
 text = "s"
 
-[node name="UpTimeContainer" type="HBoxContainer" parent="VBoxContainer/GridContainer/TimesContainer"]
+[node name="UpTimeContainer" type="HBoxContainer" parent="VBoxContainer/GridContainer/TimesContainer" unique_id=485872447]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/GridContainer/TimesContainer/UpTimeContainer"]
+[node name="Label" type="Label" parent="VBoxContainer/GridContainer/TimesContainer/UpTimeContainer" unique_id=388956493]
 custom_minimum_size = Vector2(146, 0)
 layout_mode = 2
 theme_type_variation = &"LabelH3"
 text = "Up time"
 
-[node name="UpTimeLabel" type="Label" parent="VBoxContainer/GridContainer/TimesContainer/UpTimeContainer"]
+[node name="UpTimeLabel" type="Label" parent="VBoxContainer/GridContainer/TimesContainer/UpTimeContainer" unique_id=436565906]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"LabelH2"
 text = "0.0"
 
-[node name="SecondLabel" type="Label" parent="VBoxContainer/GridContainer/TimesContainer/UpTimeContainer"]
+[node name="SecondLabel" type="Label" parent="VBoxContainer/GridContainer/TimesContainer/UpTimeContainer" unique_id=439462870]
 layout_mode = 2
 theme_type_variation = &"LabelH3"
 text = "s"
 
-[node name="LatencyContainer" type="HBoxContainer" parent="VBoxContainer/GridContainer/TimesContainer"]
+[node name="LatencyContainer" type="HBoxContainer" parent="VBoxContainer/GridContainer/TimesContainer" unique_id=1191026674]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/GridContainer/TimesContainer/LatencyContainer"]
+[node name="Label" type="Label" parent="VBoxContainer/GridContainer/TimesContainer/LatencyContainer" unique_id=109631779]
 custom_minimum_size = Vector2(146, 0)
 layout_mode = 2
 theme_type_variation = &"LabelH3"
 text = "Latency"
 
-[node name="LatencyLabel" type="Label" parent="VBoxContainer/GridContainer/TimesContainer/LatencyContainer"]
+[node name="LatencyLabel" type="Label" parent="VBoxContainer/GridContainer/TimesContainer/LatencyContainer" unique_id=2031331251]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"LabelH2"
 text = "00000"
 
-[node name="SecondLabel" type="Label" parent="VBoxContainer/GridContainer/TimesContainer/LatencyContainer"]
+[node name="SecondLabel" type="Label" parent="VBoxContainer/GridContainer/TimesContainer/LatencyContainer" unique_id=814719430]
 layout_mode = 2
 theme_type_variation = &"LabelH3"
 text = "ms"
 
-[node name="UtilsContainer" type="VBoxContainer" parent="VBoxContainer/GridContainer"]
+[node name="UtilsContainer" type="VBoxContainer" parent="VBoxContainer/GridContainer" unique_id=899824042]
 layout_mode = 2
 
-[node name="FakeDisconnectionContainer" type="HBoxContainer" parent="VBoxContainer/GridContainer/UtilsContainer"]
+[node name="FakeDisconnectionContainer" type="HBoxContainer" parent="VBoxContainer/GridContainer/UtilsContainer" unique_id=1479015712]
 layout_mode = 2
 
-[node name="FakeDisconnectionTimer" type="Timer" parent="VBoxContainer/GridContainer/UtilsContainer/FakeDisconnectionContainer"]
+[node name="FakeDisconnectionTimer" type="Timer" parent="VBoxContainer/GridContainer/UtilsContainer/FakeDisconnectionContainer" unique_id=1852315783]
 unique_name_in_owner = true
 one_shot = true
 
-[node name="FakeDisconnectionButton" type="Button" parent="VBoxContainer/GridContainer/UtilsContainer/FakeDisconnectionContainer"]
+[node name="FakeDisconnectionButton" type="Button" parent="VBoxContainer/GridContainer/UtilsContainer/FakeDisconnectionContainer" unique_id=758857441]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(192, 0)
 layout_mode = 2
@@ -216,7 +216,7 @@ tooltip_text = "Fake disconnectionon on code level, not on network level, for a 
 Peer will emit disconneted (unstabilized) signal to client. Will emit connected (stabilized) to client after few seconde."
 text = "FAKE DISCONNECTED"
 
-[node name="FakeDisconnectionSpinBox" type="SpinBox" parent="VBoxContainer/GridContainer/UtilsContainer/FakeDisconnectionContainer"]
+[node name="FakeDisconnectionSpinBox" type="SpinBox" parent="VBoxContainer/GridContainer/UtilsContainer/FakeDisconnectionContainer" unique_id=1326806296]
 unique_name_in_owner = true
 layout_mode = 2
 max_value = 10.0

@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b4llhcv4gh8gg"
-path="res://.godot/imported/kart-oozi.fbx-294193bc08075e6acf0b7b5d473348dc.scn"
+path="res://.godot/imported/kart-oozi.fbx-b179801e6eead0782606cd37117fa2da.scn"
 
 [deps]
 
-source_file="res://assets/kenney_car-kit/Models/FBX format/kart-oozi.fbx"
-dest_files=["res://.godot/imported/kart-oozi.fbx-294193bc08075e6acf0b7b5d473348dc.scn"]
+source_file="res://Assets/kenney_car-kit/Models/FBX format/kart-oozi.fbx"
+dest_files=["res://.godot/imported/kart-oozi.fbx-b179801e6eead0782606cd37117fa2da.scn"]
 
 [params]
 
@@ -17,6 +17,7 @@ nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
