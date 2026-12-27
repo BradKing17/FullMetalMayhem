@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cijrx8ha6cva0"
-path="res://.godot/imported/character-orc.fbx-3a2c9a2ff8b41b1c5ff463bfbd5efabd.scn"
+path="res://.godot/imported/character-orc.fbx-23fc94097e0fcdb5c9cabf21fb9dca8e.scn"
 
 [deps]
 
-source_file="res://Assets/kenney_mini-dungeon/Models/FBX format/character-orc.fbx"
-dest_files=["res://.godot/imported/character-orc.fbx-3a2c9a2ff8b41b1c5ff463bfbd5efabd.scn"]
+source_file="res://assets/kenney_mini-dungeon/Models/FBX format/character-orc.fbx"
+dest_files=["res://.godot/imported/character-orc.fbx-23fc94097e0fcdb5c9cabf21fb9dca8e.scn"]
 
 [params]
 
@@ -8268,7 +8268,7 @@ _subresources={
 },
 "crouch": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/crouch.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/crouch.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://d4hyv4whec2du",
 "settings/loop_mode": 0,
@@ -10324,7 +10324,7 @@ _subresources={
 },
 "die": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/die.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/die.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://bu6watwejan11",
 "settings/loop_mode": 0,
@@ -12380,7 +12380,7 @@ _subresources={
 },
 "drive": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/drive.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/drive.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dntxtbaggyabu",
 "settings/loop_mode": 0,
@@ -14436,7 +14436,7 @@ _subresources={
 },
 "emote-no": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/emote-no.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/emote-no.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://baswdejhpc6a2",
 "settings/loop_mode": 0,
@@ -16492,7 +16492,7 @@ _subresources={
 },
 "emote-yes": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/emote-yes.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/emote-yes.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dxbwfxn0deblv",
 "settings/loop_mode": 0,
@@ -18548,7 +18548,7 @@ _subresources={
 },
 "fall": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/fall.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/fall.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://cpgqgc65a03f8",
 "settings/loop_mode": 0,
@@ -20604,7 +20604,7 @@ _subresources={
 },
 "holding-both": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/holding-both.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/holding-both.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://b8nnw8umw05f4",
 "settings/loop_mode": 0,
@@ -22660,7 +22660,7 @@ _subresources={
 },
 "holding-both-shoot": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/holding-both-shoot.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/holding-both-shoot.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://botgxw1yfpnbe",
 "settings/loop_mode": 0,
@@ -24716,7 +24716,7 @@ _subresources={
 },
 "holding-left": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/holding-left.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/holding-left.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://divnlwlg560nf",
 "settings/loop_mode": 0,
@@ -26772,7 +26772,7 @@ _subresources={
 },
 "holding-left-shoot": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/holding-left-shoot.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/holding-left-shoot.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://b5dwjtkdvnax3",
 "settings/loop_mode": 0,
@@ -28828,7 +28828,7 @@ _subresources={
 },
 "holding-right": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/holding-right.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/holding-right.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://bgir3jftaxm4p",
 "settings/loop_mode": 0,
@@ -30884,7 +30884,7 @@ _subresources={
 },
 "holding-right-shoot": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/holding-right-shoot.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/holding-right-shoot.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://cvygsvyjur4it",
 "settings/loop_mode": 0,
@@ -32940,7 +32940,7 @@ _subresources={
 },
 "idle": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/idle.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/idle.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://bll2lsm1ndo7h",
 "settings/loop_mode": 1,
@@ -34996,7 +34996,7 @@ _subresources={
 },
 "interact-left": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/interact-left.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/interact-left.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dp8wlsssqtffs",
 "settings/loop_mode": 0,
@@ -37052,7 +37052,7 @@ _subresources={
 },
 "interact-right": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/interact-right.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/interact-right.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://cptqtvpcde22",
 "settings/loop_mode": 0,
@@ -39108,7 +39108,7 @@ _subresources={
 },
 "jump": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/jump.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/jump.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dewo7svg4vrlm",
 "settings/loop_mode": 0,
@@ -41164,7 +41164,7 @@ _subresources={
 },
 "pick-up": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/pick-up.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/pick-up.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://b140y8qdgbmhn",
 "settings/loop_mode": 0,
@@ -43220,7 +43220,7 @@ _subresources={
 },
 "sit": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/sit.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/sit.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://bjbiexg32q1sx",
 "settings/loop_mode": 0,
@@ -45276,7 +45276,7 @@ _subresources={
 },
 "sprint": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/sprint.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/sprint.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://chqhrx3h4ghnc",
 "settings/loop_mode": 1,
@@ -47332,7 +47332,7 @@ _subresources={
 },
 "static": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/static.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/static.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dsc1gtyehcbn6",
 "settings/loop_mode": 0,
@@ -49388,7 +49388,7 @@ _subresources={
 },
 "walk": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/walk.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/walk.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://brughuu2lgin5",
 "settings/loop_mode": 1,
@@ -51444,7 +51444,7 @@ _subresources={
 },
 "wheelchair-look-left": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/wheelchair-look-left.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/wheelchair-look-left.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://3urtpww28574",
 "settings/loop_mode": 0,
@@ -53500,7 +53500,7 @@ _subresources={
 },
 "wheelchair-look-right": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/wheelchair-look-right.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/wheelchair-look-right.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://bl0qxpr10xfve",
 "settings/loop_mode": 0,
@@ -55556,7 +55556,7 @@ _subresources={
 },
 "wheelchair-move-back": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/wheelchair-move-back.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/wheelchair-move-back.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://scw8r6ne47v6",
 "settings/loop_mode": 0,
@@ -57612,7 +57612,7 @@ _subresources={
 },
 "wheelchair-move-forward": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/wheelchair-move-forward.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/wheelchair-move-forward.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://d18bnhoqkap76",
 "settings/loop_mode": 0,
@@ -59668,7 +59668,7 @@ _subresources={
 },
 "wheelchair-move-left": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/wheelchair-move-left.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/wheelchair-move-left.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dn36dfmfhsk8r",
 "settings/loop_mode": 0,
@@ -61724,7 +61724,7 @@ _subresources={
 },
 "wheelchair-move-right": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/wheelchair-move-right.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/wheelchair-move-right.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://d3erie2srbbbr",
 "settings/loop_mode": 0,
@@ -63780,7 +63780,7 @@ _subresources={
 },
 "wheelchair-sit": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/kenney_mini-dungeon/Models/FBX format/Animations/wheelchair-sit.res",
+"save_to_file/fallback_path": "res://assets/kenney_mini-dungeon/Models/FBX format/Animations/wheelchair-sit.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://pwy57wqcf8dm",
 "settings/loop_mode": 0,
